@@ -1,8 +1,8 @@
 ---
 type: Overview
 title: Conversational Analytics Bundle
-description: Jetski skills, agents, and configurations to build conversational analytics applications on Google Cloud Run.
-tags: [jetski, google-cloud, cloud-run, conversational-ai, analytics]
+description: Agent skills, configurations, and templates to build conversational analytics applications on Google Cloud Run.
+tags: [agent-skills, google-cloud, cloud-run, conversational-ai, analytics]
 timestamp: 2026-09-18T00:00:00Z
 ---
 
@@ -23,14 +23,14 @@ This bundle equips your agent with specialized knowledge, step-by-step runbooks,
 
 ### Skills
 - **`conversational-analytics-app`**: Instructs the agent on the architecture, development guidelines, and `gcloud` deployment steps for conversational analytics apps. The skill itself is a short overview (`SKILL.md`) that points to:
-  - `reference/`: detailed docs (data agent context, deployment, frontend UX, troubleshooting, API quirks) loaded on demand.
+  - `references/`: detailed docs (data agent context, deployment, frontend UX, troubleshooting, API quirks) loaded on demand.
   - `templates/`: starting-point code (Dockerfile, SSE backend relay, React chat component, smoke test) to adapt rather than generate from scratch.
 
 *(More skills will be added here as the bundle grows.)*
 
 ## Usage
 
-To use this bundle with your AI agent, you can configure it as a local plugin. For example, if you are using Jetski, you can make these skills available globally by symlinking this repository into your configuration folder:
+To use this bundle with your AI agent, you can configure it as a local plugin. For example, you can make these skills available globally by symlinking this repository into your agent's local plugins directory:
 
 ```bash
 mkdir -p ~/.gemini/config/plugins
@@ -42,7 +42,7 @@ ln -s $(pwd) ~/.gemini/config/plugins/conversational-analytics-bundle
 ## Contributing
 
 To add new capabilities to this bundle:
-- **Skills:** Add a new directory under `skills/` containing a `SKILL.md` file with your workflow instructions. For anything beyond a short skill, follow the pattern used by `conversational-analytics-app`: keep `SKILL.md` itself short (overview + pointers), put detailed docs in a `reference/` subdirectory loaded on demand, and put reusable starter code in a `templates/` subdirectory.
+- **Skills:** Add a new directory under `skills/` containing a `SKILL.md` file with your workflow instructions. For anything beyond a short skill, follow the pattern used by `conversational-analytics-app`: keep `SKILL.md` itself short (overview + pointers), put detailed docs in a `references/` subdirectory loaded on demand, and put reusable starter code in a `templates/` subdirectory.
 - **Agents:** none exist yet. If you add custom subagents (e.g., a specialized `frontend-designer` agent), create an `agents/` directory to hold them.
 - **Rules:** none exist yet. If you add contextual guidelines to enforce specific coding styles or security standards, create a `rules/` directory to hold them.
 
